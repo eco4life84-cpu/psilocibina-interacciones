@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psilocibina × Antidepresivos — Interacciones Farmacológicas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #f7f6f2;
+  --bg2:       #eeecea;
+  --surface:   #ffffff;
+  --border:    #dddbd6;
+  --border2:   #c8c5bf;
+  --ink:       #1a1916;
+  --ink2:      #4a4740;
+  --ink3:      #8c897f;
+  --ink4:      #b5b2aa;
+  --accent:    #2b4a6f;
+  --accent2:   #4a7a6a;
+  --r-red:    #c0392b;  --r-red-bg:    #fdf0ee;  --r-red-br:    #e8b4ae;
+  --r-orange: #b7560a;  --r-orange-bg: #fdf4ec;  --r-orange-br: #e8c9a8;
+  --r-yellow: #856a0a;  --r-yellow-bg: #fdfaec;  --r-yellow-br: #e0d4a0;
+  --r-green:  #1e6b5a;  --r-green-bg:  #edf5f2;  --r-green-br:  #a4cfc4;
+  --r-blue:   #1a4a80;  --r-blue-bg:   #edf2f8;  --r-blue-br:   #a8c0dd;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── LAYOUT ─────────────────────────────────────────────── */
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ── TOP BAR ─────────────────────────────────────────────── */
+.topbar { background: var(--accent); }
+.topbar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon {
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px; font-weight: 500;
+  color: rgba(255,255,255,0.92);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+.brand-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; color: rgba(255,255,255,0.45);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.topbar-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; color: rgba(255,255,255,0.4);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  text-align: right;
+}
+
+/* ── HERO ─────────────────────────────────────────────────── */
+.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 20px 40px;
+  text-align: center;
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 6vw, 44px);
+  font-weight: 300; color: var(--ink); line-height: 1.12;
+  max-width: 640px; margin: 0 auto 12px;
+}
+.hero h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
+.hero-rule { width: 36px; height: 2px; background: var(--accent); margin: 18px auto; border-radius: 2px; }
+.hero-desc {
+  font-size: 13px; color: var(--ink2);
+  max-width: 560px; margin: 0 auto; line-height: 1.7;
+}
+.hero-pills {
+  display: flex; gap: 7px; justify-content: center;
+  flex-wrap: wrap; margin-top: 20px;
+}
+.hero-pill {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 20px;
+  padding: 4px 11px;
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: var(--ink3); letter-spacing: 0.07em; text-transform: uppercase;
+}
+
+/* ── UTIL: section label ─────────────────────────────────── */
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::after { content:''; flex:1; height:1px; background: var(--border2); }
+
+/* ── PHARM SECTION ───────────────────────────────────────── */
+.pharm-section { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 28px 20px; }
+.pharm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:580px){ .pharm-grid { grid-template-columns:1fr; } }
+.pharm-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px;
+}
+.pharm-card h4 {
+  font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+}
+.pharm-card p { font-size: 12.5px; color: var(--ink2); line-height: 1.65; }
+.pharm-card strong { font-weight: 500; color: var(--ink); }
+
+/* ── LEGEND ──────────────────────────────────────────────── */
+.legend-bar {
+  background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px;
+}
+.legend-bar .wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.legend-title {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: var(--ink4); letter-spacing: 0.12em; text-transform: uppercase;
+  white-space: nowrap; margin-right: 4px;
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 4px;
+  font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500;
+  border: 1px solid; white-space: nowrap; letter-spacing: 0.03em;
+}
+.b-red    { color:var(--r-red);    background:var(--r-red-bg);    border-color:var(--r-red-br); }
+.b-orange { color:var(--r-orange); background:var(--r-orange-bg); border-color:var(--r-orange-br); }
+.b-yellow { color:var(--r-yellow); background:var(--r-yellow-bg); border-color:var(--r-yellow-br); }
+.b-green  { color:var(--r-green);  background:var(--r-green-bg);  border-color:var(--r-green-br); }
+.b-blue   { color:var(--r-blue);   background:var(--r-blue-bg);   border-color:var(--r-blue-br); }
+
+/* ── DRUG CARDS ──────────────────────────────────────────── */
+.main { padding: 28px 20px 0; }
+.class-divider {
+  display: flex; align-items: center; gap: 10px;
+  margin: 28px 0 12px;
+}
+.class-divider-line { flex:1; height:1px; background:var(--border); }
+.class-divider-label {
+  font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+  background: var(--bg); padding: 0 10px; white-space: nowrap;
+}
+
+.drug-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; margin-bottom: 10px; overflow: hidden;
+}
+
+/* header row */
+.dc-head {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 12px;
+  padding: 15px 18px 13px;
+  border-bottom: 1px solid var(--border);
+}
+.dc-drug-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px; font-weight: 500; color: var(--ink); line-height: 1.15; margin-bottom: 2px;
+}
+.dc-drug-sub {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: var(--ink3); letter-spacing: 0.07em; text-transform: uppercase;
+}
+.risk-pill {
+  display: inline-block; padding: 5px 11px; border-radius: 5px;
+  font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  border: 1px solid; white-space: nowrap; flex-shrink: 0;
+}
+.rp-red    { color:var(--r-red);    background:var(--r-red-bg);    border-color:var(--r-red-br); }
+.rp-orange { color:var(--r-orange); background:var(--r-orange-bg); border-color:var(--r-orange-br); }
+.rp-yellow { color:var(--r-yellow); background:var(--r-yellow-bg); border-color:var(--r-yellow-br); }
+.rp-green  { color:var(--r-green);  background:var(--r-green-bg);  border-color:var(--r-green-br); }
+.rp-blue   { color:var(--r-blue);   background:var(--r-blue-bg);   border-color:var(--r-blue-br); }
+
+/* body grid */
+.dc-body {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+}
+@media(max-width:600px){ .dc-body { grid-template-columns: 1fr; } }
+
+.dc-col {
+  padding: 13px 16px;
+  border-right: 1px solid var(--border);
+}
+.dc-col:last-child { border-right: none; }
+@media(max-width:600px){
+  .dc-col { border-right: none; border-bottom: 1px solid var(--border); }
+  .dc-col:last-child { border-bottom: none; }
+}
+.dc-col-lbl {
+  font-family: 'DM Mono', monospace; font-size: 8.5px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink4); margin-bottom: 5px;
+}
+.dc-col-txt { font-size: 12px; color: var(--ink2); line-height: 1.6; }
+.dc-col-txt strong { font-weight: 500; color: var(--ink); }
+
+/* footer */
+.dc-foot {
+  background: var(--bg2); border-top: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+}
+.dc-foot-lbl {
+  font-family: 'DM Mono', monospace; font-size: 8.5px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+  white-space: nowrap; padding-top: 1px; flex-shrink: 0;
+}
+.dc-foot-txt { font-size: 12px; color: var(--ink2); line-height: 1.55; flex: 1; min-width: 180px; }
+.dc-foot-ref {
+  font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ink4);
+  white-space: nowrap; padding-top: 1px; flex-shrink: 0; text-align: right;
+}
+@media(max-width:500px){ .dc-foot-ref { white-space: normal; text-align: left; } }
+
+/* ── NOTES ───────────────────────────────────────────────── */
+.notes { padding: 28px 20px 0; }
+.notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+@media(max-width:580px){ .notes-grid { grid-template-columns:1fr; } }
+.note-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 18px 20px; border-top: 3px solid;
+}
+.nc-red    { border-top-color: var(--r-red); }
+.nc-orange { border-top-color: var(--r-orange); }
+.nc-green  { border-top-color: var(--r-green); }
+.nc-blue   { border-top-color: var(--r-blue); }
+.note-card h4 {
+  font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500;
+  letter-spacing: 0.13em; text-transform: uppercase; margin-bottom: 9px;
+}
+.nc-red h4    { color: var(--r-red); }
+.nc-orange h4 { color: var(--r-orange); }
+.nc-green h4  { color: var(--r-green); }
+.nc-blue h4   { color: var(--r-blue); }
+.note-card p { font-size: 12.5px; color: var(--ink2); line-height: 1.65; }
+.note-card strong { font-weight: 500; color: var(--ink); }
+
+/* ── REFS ────────────────────────────────────────────────── */
+.refs { padding: 28px 20px 48px; border-top: 1px solid var(--border); margin-top: 32px; }
+.refs-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 28px; margin-top: 4px; }
+@media(max-width:580px){ .refs-list { grid-template-columns:1fr; } }
+.refs-list li {
+  font-family: 'DM Mono', monospace; font-size: 9.5px; color: var(--ink3);
+  line-height: 1.6; padding-left: 14px; position: relative;
+}
+.refs-list li::before { content:'—'; position:absolute; left:0; color:var(--accent); }
+.disclaimer {
+  margin-top: 20px; padding: 15px 18px;
+  background: var(--r-red-bg); border: 1px solid var(--r-red-br); border-radius: 8px;
+  font-size: 11.5px; color: var(--ink2); line-height: 1.6;
+}
+.disclaimer strong { color: var(--r-red); font-weight: 500; }
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+.footer { background: var(--accent); padding: 22px 20px; text-align: center; }
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 300; color: rgba(255,255,255,0.9);
+  letter-spacing: 0.05em; margin-bottom: 4px;
+}
+.footer-sub {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: rgba(255,255,255,0.38); letter-spacing: 0.14em; text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-icon">🍄</div>
+      <div>
+        <div class="brand-name">Juan Camilo Garrido · Oikos Funga</div>
+        <div class="brand-sub">Biotecnología Fúngica · Consultoría Científica</div>
+      </div>
+    </div>
+    <div class="topbar-date">Abril 2026 · Uso académico clínico</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Farmacología Clínica · Psicodélicos &amp; Psicofármacos</div>
+  <h1>Psilocibina en Macrodosis<br><em>× Antidepresivos</em></h1>
+  <div class="hero-rule"></div>
+  <p class="hero-desc">
+    Matriz de interacciones farmacológicas para contextos de depresión resistente al tratamiento (TRD) donde la discontinuación del antidepresivo no es viable. Basada en literatura revisada por pares 2021–2025.
+  </p>
+  <div class="hero-pills">
+    <span class="hero-pill">Agonista 5-HT2A · psilocina</span>
+    <span class="hero-pill">20–30 mg sintético equiv.</span>
+    <span class="hero-pill">PubMed · Neuropsychopharmacology</span>
+    <span class="hero-pill">J. Psychopharmacology · Psychiatric Times</span>
+  </div>
+</div>
+
+<!-- FARMACOCINÉTICA -->
+<div class="pharm-section">
+  <div class="wrap">
+    <div class="section-label">Mecanismo de acción relevante para interacciones</div>
+    <div class="pharm-grid">
+      <div class="pharm-card">
+        <h4>Farmacocinética</h4>
+        <p>La psilocibina (4-fosforiloxi-N,N-DMT) se desfosforila por fosfatasas alcalinas generando <strong>psilocina</strong>, el metabolito activo (T<sub>máx</sub> ≈60–90 min, t½ ≈3 h). Metabolismo hepático vía <strong>MAO-A</strong> y CYP450 (CYP2D6, CYP3A4). Las interacciones críticas ocurren en tres niveles: (1) modulación de receptores 5-HT2A, (2) inhibición de MAO-A, y (3) umbral convulsivo neuronal.</p>
+      </div>
+      <div class="pharm-card">
+        <h4>Farmacodinámica</h4>
+        <p>Agonismo potente sobre receptores <strong>5-HT2A</strong> en corteza prefrontal (capa V). También activa 5-HT2C, 5-HT1A y 5-HT6. Sin acción dopaminérgica, muscarínica ni histaminérgica a dosis terapéuticas. Las interacciones dependen del grado de desensibilización de 5-HT2A inducido por el antidepresivo de base y de las vías de metabolización compartidas.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEYENDA -->
+<div class="legend-bar">
+  <div class="wrap">
+    <span class="legend-title">Riesgo</span>
+    <span class="badge b-red">⛔ Contraindicado absoluto</span>
+    <span class="badge b-orange">⚠ Contraindicado relativo</span>
+    <span class="badge b-yellow">◆ Solo supervisado</span>
+    <span class="badge b-green">✓ Posible con supervisión</span>
+    <span class="badge b-blue">↓ Anula / atenúa efecto</span>
+  </div>
+</div>
+
+<!-- ═══════════ CARDS ═══════════ -->
+<div class="main">
+<div class="wrap">
+
+<!-- ISRS -->
+<div class="class-divider">
+  <div class="class-divider-line"></div>
+  <div class="class-divider-label">ISRS — Inhibidores Selectivos de Recaptura de Serotonina</div>
+  <div class="class-divider-line"></div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Sertralina</div><div class="dc-drug-sub">ISRS · Zoloft</div></div>
+    <div class="risk-pill rp-green">✓ Posible</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo AD</div><div class="dc-col-txt">Bloqueo selectivo SERT → ↑5-HT sináptica. Sin acción directa sobre 5-HT2A.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Desensibilización crónica 5-HT2A → <em>blunting</em> en ~47% de casos. Sin inhibición MAO-A relevante. Sin potenciación serotoninérgica aguda confirmada clínicamente.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Atenuación parcial del efecto subjetivo. Sin evidencia de síndrome serotoninérgico. Beneficio terapéutico puede conservarse aún con experiencia atenuada.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Uso posible con supervisión médica. Informar al paciente sobre posible reducción del efecto. Monitorear FC, PA y temperatura durante la sesión.</span>
+    <span class="dc-foot-ref">Gukasyan et al., 2023 · Goodwin et al., 2023</span>
+  </div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Escitalopram</div><div class="dc-drug-sub">ISRS · Lexapro — mayor evidencia de compatibilidad</div></div>
+    <div class="risk-pill rp-green">✓ Posible</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo AD</div><div class="dc-col-txt">ISRS de mayor selectividad por SERT. No afecta otros transportadores ni receptores.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">RCT doble ciego (Becker et al., 2022, N=23): escitalopram no alteró farmacocinética de psilocina ni efectos positivos de ánimo. Ensayo abierto TRD (Goodwin, 2023): eficacia terapéutica conservada con ISRS concomitante.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Mayor evidencia de compatibilidad entre todos los ISRS. Efectos terapéuticos de psilocibina preservados. Posible reducción de reacciones adversas agudas.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Uso posible con supervisión médica. El antidepresivo con mayor aval clínico para administración concomitante. Monitoreo de signos vitales durante sesión.</span>
+    <span class="dc-foot-ref">Becker et al., 2022 · Goodwin et al., 2023</span>
+  </div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Fluoxetina</div><div class="dc-drug-sub">ISRS · Prozac — t½ ultralarga · CYP2D6</div></div>
+    <div class="risk-pill rp-yellow">◆ Precaución</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo AD</div><div class="dc-col-txt">ISRS + inhibidor CYP2D6 y CYP2C9. t½ ~72 h; norfluoxetina: 1–2 semanas.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Inhibición CYP2D6 → metabolismo de psilocina alterado → concentraciones imprevisibles. t½ ultralarga implica desensibilización 5-HT2A prolongada; washout completo requiere 4–5 semanas.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Interacción cinética no controlada. Atenuación del efecto pronunciada. Sin evidencia de toxicidad grave, pero imprevisibilidad de concentraciones plasmáticas de psilocina.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Solo bajo supervisión estricta con monitoreo cardiovascular. Si se retira, requerir washout de 4–5 semanas. Informar sobre variabilidad cinética.</span>
+    <span class="dc-foot-ref">Gukasyan et al., 2023 · Sarparast et al., 2022</span>
+  </div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Paroxetina</div><div class="dc-drug-sub">ISRS · Paxil — inhibidor CYP2D6 potente</div></div>
+    <div class="risk-pill rp-yellow">◆ Precaución</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo AD</div><div class="dc-col-txt">ISRS + inhibidor potente CYP2D6 + acción muscarínica M1 anticolinérgica leve.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Inhibición fuerte CYP2D6 → concentraciones de psilocina imprevisibles. Efecto anticolinérgico puede exacerbar confusión y desorientación durante la experiencia.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Interacción cinética doble (CYP2D6 + anticolinérgico). Posible amplificación de efectos disociativos. Efecto terapéutico marcadamente atenuado.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Solo bajo supervisión especializada. Considerar transición a ISRS con menor perfil de interacción (ej. escitalopram) antes de la sesión si es clínicamente viable.</span>
+    <span class="dc-foot-ref">Sarparast et al., 2022 · Halman et al., 2024</span>
+  </div>
+</div>
+
+<!-- IRSN -->
+<div class="class-divider">
+  <div class="class-divider-line"></div>
+  <div class="class-divider-label">IRSN — Inhibidores de Recaptura de Serotonina y Norepinefrina</div>
+  <div class="class-divider-line"></div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Duloxetina</div><div class="dc-drug-sub">IRSN · Cymbalta</div></div>
+    <div class="risk-pill rp-yellow">◆ Precaución</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo AD</div><div class="dc-col-txt">Bloqueo SERT + NET. Inhibición moderada CYP2D6.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Desensibilización 5-HT2A + efecto adrenérgico sumatorio a taquicardia e hipertensión por psilocibina. Caso clínico (Do et al., 2024): PAP con duloxetina documentada con respuesta parcial sin toxicidad grave.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Mayor atenuación que ISRS puros (~55%). Riesgo cardiovascular aditivo por noradrenalina. Viabilidad demostrada en un caso clínico bajo supervisión.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Solo con supervisión y monitoreo cardiovascular activo. Medir PA basal. Pacientes hipertensos no controlados: contraindicación relativa adicional.</span>
+    <span class="dc-foot-ref">Do et al., 2024 (Front. Psychiatry) · Gukasyan et al., 2023</span>
+  </div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Venlafaxina</div><div class="dc-drug-sub">IRSN · Effexor</div></div>
+    <div class="risk-pill rp-yellow">◆ Precaución</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo AD</div><div class="dc-col-txt">Bloqueo SERT (predominante a dosis bajas) + NET (≥150 mg/día). Metabolito O-DMV activo vía CYP2D6.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Igual mecanismo que duloxetina. Riesgo cardiovascular aditivo especialmente a dosis altas. Interacción cinética vía CYP2D6 con psilocina.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Atenuación del efecto probable. A dosis ≥150 mg/día: riesgo cardíaco (taquicardia + hipertensión) aditivo con psilocibina.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Solo bajo supervisión médica. A dosis &lt;75 mg/día, riesgo cardiovascular más manejable. Contraindicado en hipertensos sin control farmacológico adecuado.</span>
+    <span class="dc-foot-ref">Sarparast et al., 2022 · Psychiatric Times, 2025</span>
+  </div>
+</div>
+
+<!-- IMAOs -->
+<div class="class-divider">
+  <div class="class-divider-line"></div>
+  <div class="class-divider-label">IMAO — Inhibidores de Monoaminooxidasa</div>
+  <div class="class-divider-line"></div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Fenelzina · Tranilcipromina</div><div class="dc-drug-sub">IMAO irreversible no selectivo — CONTRAINDICACIÓN ABSOLUTA</div></div>
+    <div class="risk-pill rp-red">⛔ Contraindicado</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo AD</div><div class="dc-col-txt">Inhibición irreversible MAO-A y MAO-B → ↑↑↑ 5-HT, NE, DA sinápticas. Washout mínimo: 2 semanas.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">MAO-A es la vía principal de metabolismo de psilocina. Su inhibición → acumulación masiva e impredecible de psilocina → potenciación extrema + síndrome serotoninérgico grave + crisis hipertensiva. Caso de emergencia hipertensiva documentado (Barnett et al., 2025).</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Crisis hipertensiva, hipertermia, convulsiones y síndrome serotoninérgico potencialmente fatal. La acumulación de psilocina sin MAO-A funcional no tiene antídoto específico en entornos de baja complejidad.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt"><strong>CONTRAINDICACIÓN ABSOLUTA.</strong> No administrar bajo ninguna circunstancia. Washout mínimo de 3–4 semanas para IMAOs irreversibles antes de cualquier sesión.</span>
+    <span class="dc-foot-ref">Barnett et al., 2025 · Sarparast et al., 2022</span>
+  </div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Selegilina</div><div class="dc-drug-sub">IMAO-B selectivo · selectividad dosis-dependiente</div></div>
+    <div class="risk-pill rp-orange">⚠ Alt. Riesgo</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo AD</div><div class="dc-col-txt">A dosis bajas (&lt;10 mg/día): selectivo MAO-B. A dosis altas o transdérmico ≥6 mg/24h: pierde selectividad e inhibe MAO-A.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">A dosis bajas: MAO-A funcional → metabolismo de psilocina conservado → riesgo reducido. A dosis altas: equivalente a IMAO no selectivo. Metabolito anfetamínico suma excitabilidad simpática.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Riesgo estrictamente dosis-dependiente. Forma transdérmica ≥6 mg/24h: contraindicación fuerte. Metabolito anfetamínico puede agravar taquicardia e hipertensión.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Contraindicación relativa fuerte. Evaluación cardiológica y psiquiátrica conjunta requerida. No combinar con formas transdérmicas de alta dosis bajo ninguna circunstancia.</span>
+    <span class="dc-foot-ref">Psychiatric Times, 2025 · Sarparast et al., 2022</span>
+  </div>
+</div>
+
+<!-- ATC -->
+<div class="class-divider">
+  <div class="class-divider-line"></div>
+  <div class="class-divider-label">ATC — Antidepresivos Tricíclicos</div>
+  <div class="class-divider-line"></div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Amitriptilina</div><div class="dc-drug-sub">ATC · Elavil — acción anticolinérgica marcada</div></div>
+    <div class="risk-pill rp-orange">⚠ Alt. Riesgo</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo AD</div><div class="dc-col-txt">Bloqueo SERT + NET + muscarínicos M1 + H1 + α1. Cardiotóxico en sobredosis (bloqueo Na+ tipo quinidina).</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Efecto anticolinérgico intenso puede exacerbar confusión, desorientación y delirio. Antagonismo α1 suma hipotensión. Propiedad quinidina-like + ↑FC/PA por psilocibina = riesgo cardiovascular no cuantificado robustamente.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Inestabilidad autonómica: fluctuación de FC y PA. Anticolinérgico intensifica confusión. Datos clínicos muy limitados para esta combinación específica.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Contraindicación relativa. No recomendado sin monitoreo cardíaco continuo. Preferible transición a ISRS antes de la sesión si es clínicamente viable.</span>
+    <span class="dc-foot-ref">Psychiatric Times, 2025 · Sarparast et al., 2022</span>
+  </div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Clomipramina</div><div class="dc-drug-sub">ATC · Anafranil — reduce umbral convulsivo</div></div>
+    <div class="risk-pill rp-orange">⚠ Alt. Riesgo</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo AD</div><div class="dc-col-txt">ATC + inhibidor SERT potente + anticolinérgico y antihistaminérgico marcado. Reduce el umbral convulsivo de forma intrínseca.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Reducción del umbral convulsivo por clomipramina + posible incremento de excitabilidad cortical por psilocibina → riesgo convulsivo sumatorio. Acción anticolinérgica intensa.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Riesgo convulsivo sumatorio. Efectos anticolinérgicos potencialmente graves. Sin evidencia suficiente para considerarla segura en esta combinación.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Contraindicación relativa fuerte. No administrar en combinación. Requiere evaluación neurológica y posible cambio de medicación con tiempo suficiente antes de la sesión.</span>
+    <span class="dc-foot-ref">Sarparast et al., 2022 · Psychiatric Times, 2025</span>
+  </div>
+</div>
+
+<!-- ESTABILIZADORES -->
+<div class="class-divider">
+  <div class="class-divider-line"></div>
+  <div class="class-divider-label">Estabilizadores del Estado de Ánimo</div>
+  <div class="class-divider-line"></div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Litio</div><div class="dc-drug-sub">Estabilizador — CONTRAINDICACIÓN ABSOLUTA</div></div>
+    <div class="risk-pill rp-red">⛔ Contraindicado</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo</div><div class="dc-col-txt">Modulación IP3/DAG, inhibición GSK-3β, neuroprotección. Ventana terapéutica estrecha: 0.6–1.2 mEq/L.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Mecanismo no completamente elucidado. Dato empírico más relevante de toda la literatura: <strong>47% de convulsiones en 62 reportes</strong> de co-administración litio + psicodélicos (Nayak et al., 2021). Litio reduce umbral convulsivo; psilocibina actúa sinérgicamente. Delirio reportado en 18% adicional.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Riesgo convulsivo del 47% documentado. 18% adicional de experiencias adversas severas. Potencialmente fatal sin intervención médica inmediata de urgencia.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt"><strong>CONTRAINDICACIÓN ABSOLUTA.</strong> La más crítica de toda la literatura. En depresión bipolar tratada con litio, psilocibina está contraindicada hasta discontinuación completa y evaluación neurológica.</span>
+    <span class="dc-foot-ref">Nayak et al., 2021 (Pharmacopsychiatry) · Psychiatric Times, 2025</span>
+  </div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Lamotrigina</div><div class="dc-drug-sub">Anticonvulsivante / Estabilizador — perfil favorable</div></div>
+    <div class="risk-pill rp-green">✓ Posible</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo</div><div class="dc-col-txt">Bloqueo Na+ voltaje-dependientes, reducción de liberación presináptica de glutamato.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Nayak et al. (2021): <strong>0% de convulsiones</strong> en 34 reportes de lamotrigina + psicodélicos (vs. 47% con litio). No potencia excitabilidad de forma peligrosa. Posible atenuación moderada del efecto psicodélico.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">El estabilizador con mejor perfil de seguridad documentado. Ningún evento convulsivo reportado. Posible reducción moderada del efecto sin toxicidad documentada.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Uso posible con supervisión médica. De todos los estabilizadores, el único con perfil de seguridad favorable en la literatura. Informar sobre posible efecto atenuado.</span>
+    <span class="dc-foot-ref">Nayak et al., 2021 (Pharmacopsychiatry) · Psychiatric Times, 2025</span>
+  </div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Ácido Valproico</div><div class="dc-drug-sub">Anticonvulsivante / Estabilizador</div></div>
+    <div class="risk-pill rp-yellow">◆ Precaución</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo</div><div class="dc-col-txt">Bloqueo Na+/Ca²+, ↑GABA, inhibición HDAC, bloqueo glutamato presináptico.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Puede atenuar efectos de psilocibina por reducción de excitabilidad cortical (GABAérgico + antiglutamatérgico). Sin riesgo convulsivo reportado con valproato. Datos escasos.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Probable atenuación del efecto terapéutico por supresión de excitabilidad cortical. Sin contraindicación de seguridad documentada. Beneficio clínico puede ser reducido.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Uso con precaución bajo supervisión. Sin contraindicación absoluta documentada. Monitorear resultado terapéutico; evaluar ajuste si el efecto es insuficiente.</span>
+    <span class="dc-foot-ref">Nayak et al., 2021 · Psychiatric Times, 2025</span>
+  </div>
+</div>
+
+<!-- ANTIPSICÓTICOS -->
+<div class="class-divider">
+  <div class="class-divider-line"></div>
+  <div class="class-divider-label">Antipsicóticos</div>
+  <div class="class-divider-line"></div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Risperidona · Olanzapina</div><div class="dc-drug-sub">SGA · Antagonistas 5-HT2A + D2 — anulan el efecto</div></div>
+    <div class="risk-pill rp-blue">↓ Anula efecto</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo</div><div class="dc-col-txt">Antagonismo potente D2 + 5-HT2A. La acción 5-HT2A es central en el perfil "atípico".</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Bloqueo directo del receptor 5-HT2A → antagonismo competitivo con psilocina → eliminación casi completa del efecto. Risperidona se usa como antídoto en emergencias psicodélicas (superior a haloperidol).</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Psilocibina no tendrá efecto terapéutico significativo. No es una interacción de toxicidad: es una anulación terapéutica completa por bloqueo de la diana molecular.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Uso terapéutico inútil en combinación. Suspender bajo supervisión psiquiátrica antes de la sesión. Washout recomendado: 5 t½ (1–2 semanas para la mayoría de SGA).</span>
+    <span class="dc-foot-ref">Vollenweider et al., 1998 · Psychopharmacology Institute, 2024</span>
+  </div>
+</div>
+
+<!-- ATÍPICOS -->
+<div class="class-divider">
+  <div class="class-divider-line"></div>
+  <div class="class-divider-label">Antidepresivos Atípicos y de Acción Múltiple</div>
+  <div class="class-divider-line"></div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Bupropión</div><div class="dc-drug-sub">IRND · Dopaminérgico/Noradrenérgico — mejor perfil de combinación</div></div>
+    <div class="risk-pill rp-green">✓ Posible</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo AD</div><div class="dc-col-txt">Bloqueo NET + DAT. Sin acción sobre SERT. Inhibe CYP2D6 moderadamente.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Sin acción serotoninérgica directa → mínima desensibilización 5-HT2A. Probabilidad de efecto reducido: 0.29 con bupropión vs. 0.47–0.55 con ISRS/IRSN (Gukasyan, 2023). Riesgo: reduce umbral convulsivo intrínsecamente.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Menor interferencia con el mecanismo de psilocibina de todos los antidepresivos disponibles. Sin riesgo de síndrome serotoninérgico por mecanismo dopaminérgico/noradrenérgico.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">El antidepresivo preferible en contexto de terapia psicodélica planificada. Vigilar historia de epilepsia (bupropión reduce umbral convulsivo). Monitoreo estándar durante sesión.</span>
+    <span class="dc-foot-ref">Gukasyan et al., 2023 · Sarparast et al., 2022</span>
+  </div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Mirtazapina</div><div class="dc-drug-sub">NaSSA · Antagonista α2 / 5-HT2A directo</div></div>
+    <div class="risk-pill rp-blue">↓ Atenúa / anula</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo AD</div><div class="dc-col-txt">Antagonismo α2 presináptico + antagonismo directo 5-HT2A, 5-HT2C, 5-HT3 + H1 (sedación intensa).</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Antagonismo directo sobre receptor 5-HT2A → bloquea el mecanismo molecular de la psilocibina. Sedación H1 intensifica desorientación. Terapéuticamente contradictorio en macrodosis.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Atenuación significativa o anulación del efecto terapéutico. Mecanismo de interferencia similar (aunque menos potente) al de los antipsicóticos atípicos sobre 5-HT2A.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">No recomendado en combinación con macrodosis. Washout mínimo: 5–7 días (t½ 20–40 h). Puede usarse estratégicamente entre sesiones para manejo de insomnio.</span>
+    <span class="dc-foot-ref">Psychiatric Times, 2025 · Sarparast et al., 2022</span>
+  </div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Vortioxetina</div><div class="dc-drug-sub">Multimodal serotoninérgico — datos muy limitados</div></div>
+    <div class="risk-pill rp-yellow">◆ Precaución</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo AD</div><div class="dc-col-txt">Bloqueo SERT + agonismo 5-HT1A + agonismo parcial 5-HT1B + antagonismo 5-HT1D, 5-HT3, 5-HT7 + antagonismo parcial 5-HT2A.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Perfil multimodal complejo. Antagonismo parcial 5-HT2A puede atenuar psilocibina; agonismo 5-HT1A modula la experiencia de forma diferente a ISRS convencionales. Único caso clínico (Do et al., 2024): respuesta parcial sin toxicidad.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">Efecto impredecible por perfil multimodal. Viabilidad parcial sugerida por el único caso clínico disponible. Sin datos para conclusiones firmes.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Solo bajo supervisión especializada con evaluación individualizada. Evidencia insuficiente para posicionamiento definitivo. Referencia única: Do et al. (2024, Front. Psychiatry).</span>
+    <span class="dc-foot-ref">Do et al., 2024 (Front. Psychiatry)</span>
+  </div>
+</div>
+
+<!-- ANSIOLÍTICOS -->
+<div class="class-divider">
+  <div class="class-divider-line"></div>
+  <div class="class-divider-label">Ansiolíticos — Benzodiacepinas</div>
+  <div class="class-divider-line"></div>
+</div>
+
+<div class="drug-card">
+  <div class="dc-head">
+    <div><div class="dc-drug-name">Benzodiacepinas</div><div class="dc-drug-sub">GABA-A moduladores · Clonazepam · Diazepam · Lorazepam</div></div>
+    <div class="risk-pill rp-yellow">◆ Precaución</div>
+  </div>
+  <div class="dc-body">
+    <div class="dc-col"><div class="dc-col-lbl">Mecanismo</div><div class="dc-col-txt">Potenciación alostérica GABA-A → ↑inhibición neuronal → sedación, anxiolítico, anticonvulsivante.</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Interacción con psilocibina</div><div class="dc-col-txt">Atenúan la intensidad del efecto psicodélico (↑GABA → ↓excitabilidad cortical) sin bloquear directamente el 5-HT2A. A dosis bajas de rescate: útiles para manejo de ansiedad aguda sin anular el efecto terapéutico (Nayak et al., 2024).</div></div>
+    <div class="dc-col"><div class="dc-col-lbl">Efecto esperado</div><div class="dc-col-txt">A dosis crónicas altas: atenuación significativa. A dosis bajas de rescate: manejo de crisis sin nulificación terapéutica. Sin riesgo de toxicidad: la interacción es de atenuación proporcional a dosis.</div></div>
+  </div>
+  <div class="dc-foot">
+    <span class="dc-foot-lbl">Recomendación</span>
+    <span class="dc-foot-txt">Suspender BZD programadas el día de la sesión. Pueden emplearse como rescate intra-sesión a dosis bajas (ej. lorazepam 0.5–1 mg oral) para manejo de ansiedad aguda intensa.</span>
+    <span class="dc-foot-ref">Nayak et al., 2024 (Transl. Psychiatry) · Sarparast et al., 2022</span>
+  </div>
+</div>
+
+</div><!-- /.wrap -->
+</div><!-- /.main -->
+
+<!-- NOTAS CLÍNICAS -->
+<div class="notes">
+<div class="wrap">
+  <div class="section-label" style="margin-top:0;">Consideraciones clínicas esenciales</div>
+  <div class="notes-grid">
+    <div class="note-card nc-red">
+      <h4>⛔ Las dos contraindicaciones absolutas</h4>
+      <p>Solo el <strong>litio</strong> y los <strong>IMAOs irreversibles</strong> constituyen contraindicaciones absolutas con evidencia documentada. Litio: 47% de convulsiones en co-administración (Nayak et al., 2021, N=62). IMAOs: inhibición MAO-A potencia psilocina de forma impredecible con riesgo de crisis hipertensiva y síndrome serotoninérgico grave (Barnett et al., 2025).</p>
+    </div>
+    <div class="note-card nc-orange">
+      <h4>⚠ Síndrome serotoninérgico — riesgo teórico</h4>
+      <p>Diez estudios evaluaron la co-administración de antidepresivos y psicodélicos sin detectar síndrome serotoninérgico clínicamente confirmado (PMC, 2025). El riesgo permanece <em>teórico</em> para la mayoría de combinaciones ISRS/IRSN + psilocibina, excepto con IMAOs. Vigilar: hipertermia, clonus, diaforesis, agitación y taquicardia.</p>
+    </div>
+    <div class="note-card nc-green">
+      <h4>✓ TRD con ISRS concomitantes — evidencia emergente</h4>
+      <p>Goodwin et al. (2023, Neuropsychopharmacology) administraron 25 mg de psilocibina sintética a pacientes con TRD mantenidos en ISRS y documentaron reducciones clínicamente significativas en MADRS. La discontinuación del antidepresivo no siempre es necesaria para obtener beneficio terapéutico.</p>
+    </div>
+    <div class="note-card nc-blue">
+      <h4>↓ "Blunting" — no necesariamente invalida la terapia</h4>
+      <p>La atenuación del efecto subjetivo por ISRS/IRSN es real (~47–55%; Gukasyan, 2023). Sin embargo, Barbut Siva et al. (2024) documentaron mejoras similares en bienestar y síntomas depresivos a 4 semanas independientemente de la intensidad de la experiencia aguda. El beneficio puede ocurrir aún con experiencia subjetiva reducida.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- REFERENCIAS -->
+<div class="refs">
+<div class="wrap">
+  <div class="section-label">Referencias bibliográficas</div>
+  <ul class="refs-list">
+    <li>Gukasyan, N., Griffiths, R. R., Yaden, D. B., et al. (2023). Attenuation of psilocybin mushroom effects during and after SSRI/SNRI use. <em>J. Psychopharmacology</em>, 37(7), 707–716. doi:10.1177/02698811231179910</li>
+    <li>Goodwin, G. M., Croal, M., Feifel, D., et al. (2023). Psilocybin for TRD in patients taking concomitant SSRI. <em>Neuropsychopharmacology</em>, 48, 1492–1499. doi:10.1038/s41386-023-01648-7</li>
+    <li>Becker, A. M., Holze, F., Grandinetti, T., et al. (2022). Acute effects of psilocybin after escitalopram pretreatment. <em>Clin. Pharmacol. Ther.</em>, 111(4), 886–895. doi:10.1002/cpt.2487</li>
+    <li>Nayak, S. M., Gukasyan, N., Barrett, F. S., et al. (2021). Classic psychedelic coadministration with lithium associated with seizures. <em>Pharmacopsychiatry</em>, 54(5), 240–245. doi:10.1055/a-1524-2794</li>
+    <li>Halman, A., Kong, G., Sarris, J., &amp; Perkins, D. (2024). Drug–drug interactions involving classic psychedelics: systematic review. <em>J. Psychopharmacology</em>, 38(1), 3–18. doi:10.1177/02698811231211219</li>
+    <li>Sarparast, A., Thomas, K., Malcolm, B., et al. (2022). DDIs between psychiatric medications and psilocybin: systematic review. <em>Psychopharmacology</em>, 239(6), 1945–1976. doi:10.1007/s00213-022-06083-y</li>
+    <li>Do, A., Michaud, V., Stephan, J.-F., et al. (2024). Serotoninergic antidepressants combination in PAP: case report. <em>Front. Psychiatry</em>, 15, 1394962. doi:10.3389/fpsyt.2024.1394962</li>
+    <li>Barnett, B. S., Koons, C. J., Van den Eynde, V., et al. (2025). Hypertensive emergency combining psilocybin and tranylcypromine. <em>J. Psychoactive Drugs</em>, 57(3), 297–303.</li>
+    <li>Nayak, S. M., et al. (2024). Co-administration of midazolam and psilocybin. <em>Translational Psychiatry</em>, 14(1), 372.</li>
+    <li>Barbut Siva, A., et al. (2024). Interactions between classic psychedelics and serotonergic antidepressants. PMC12572353.</li>
+    <li>Vollenweider, F. X., et al. (1998). Psilocybin induces psychosis via serotonin-2 agonist action. <em>Neuroreport</em>, 9(17), 3897–3902.</li>
+    <li>Psychiatric Times. (2025, Abril). Psilocybin: A clinician's guide to pharmacological interactions. psychiatrictimes.com</li>
+  </ul>
+  <div class="disclaimer">
+    <strong>⚠ Aviso legal y clínico:</strong> Este documento es de referencia académica únicamente. No reemplaza el criterio médico-psiquiátrico individualizado. La psilocibina con medicamentos psiquiátricos debe administrarse exclusivamente bajo supervisión de profesional de salud calificado en entorno clínico controlado. Evidencia mayoritariamente de estudios pequeños, retrospectivos o de reporte de caso. En Colombia y la mayoría de países latinoamericanos, la psilocibina sigue siendo una sustancia controlada cuyo uso terapéutico está en proceso de evaluación regulatoria.
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">Juan Camilo Garrido · Oikos Funga</div>
+  <div class="footer-sub">Biotecnología Fúngica · Consultoría Científica · Medellín, Colombia · 2026</div>
+</div>
+
+</body>
+</html>
